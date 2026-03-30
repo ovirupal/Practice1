@@ -1,0 +1,6 @@
+2026-03-25 16:39:25.1968 Info Registered target NLog.Targets.FileTarget(Name=allfile)
+2026-03-25 16:39:25.2228 Info Registered target NLog.Targets.FileTarget(Name=ownFile-web)
+2026-03-25 16:39:25.2228 Info Registered target NLog.Targets.ConsoleTarget(Name=lifetimeConsole)
+2026-03-25 16:39:25.2555 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.1.5033. Product version: 6.1.1+0e83056311dfcda0493d7db60b7191d0927eb5da. GlobalAssemblyCache: False
+2026-03-25 16:39:25.3810 Warn Unused target detected. Add a rule for this target to the configuration. TargetName: lifetimeConsole
+2026-03-25 16:39:25.4394 Info Configuration initialized: TargetNames=allfile, ownFile-web, ConfigItems=53, AutoReload=true, FilePath=C:\Users\Rupal Pawar\Data\Educational\Practice\Practice1\bin\Debug\net10.0\nlog.config

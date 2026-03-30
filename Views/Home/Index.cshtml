@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Employee>
+@{
+    
+    ViewBag.Title = "Employee List";
+}
+
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="display-5">@ViewBag.Title</h3>
+    <a asp-action="create" class="btn btn-success" style="width:175px">Add New Employee</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var employee in Model)
+    {
+        // Check if PhotoPath exists, otherwise use the placeholder
+        var photoPath = "~/images/" + (string.IsNullOrEmpty(employee.PhotoPath) ? "noimage.png" : employee.PhotoPath);
+        
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0 text-center">@employee.Name</h5>
+                </div>
+
+                <img class="card-img-top p-2" 
+                     src="@photoPath" 
+                     style="height: 250px; object-fit: contain; background-color: #f8f9fa;"
+                     asp-append-version="true" 
+                     alt="@employee.Name" />
+
+                <div class="card-footer bg-white border-top-0 d-flex justify-content-around pb-3">
+                    <a asp-controller="home" asp-action="details" asp-route-id="@employee.Id"
+                       class="btn btn-sm btn-outline-primary">View</a>
+                    <a asp-controller="home"  asp-action="edit" asp-route-id="@employee.Id"
+                       class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a href="#" class="btn btn-sm btn-outline-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
